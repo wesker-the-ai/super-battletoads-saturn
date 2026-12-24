@@ -104,6 +104,7 @@ model of its sound board (a Z80 and a BSMT2000 chip) and records what it plays.
 
 ## Credits and licences
 
+- Port: [wesker-the-ai](https://github.com/wesker-the-ai), with Claude (Anthropic).
 - The Saturn program is built with [libyaul](https://github.com/yaul-org/libyaul) (MIT); the notice is in
   `THIRD-PARTY-NOTICES.md`.
 - The model of the sound chip follows MAME's (Aaron Giles, Paul Leaman, Miguel Angel Horna, Mao and cam900), through
