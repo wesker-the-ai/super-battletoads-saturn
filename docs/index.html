@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Super Battletoads for Sega Saturn: patcher (v1.0.0)</title>
+<style>
+  :root { --bg:#0f1411; --panel:#171e19; --line:#2a352d; --ink:#e9efe9; --muted:#9bab9f; --accent:#8fd14f; --ok:#5fd38a; --bad:#ff7b6b; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink); font:16px/1.55 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  main { max-width: 760px; margin: 0 auto; padding: 40px 20px 64px; }
+  h1 { font-size: 30px; line-height:1.2; margin: 0 0 6px; letter-spacing: .2px; }
+  h1 span { color: var(--accent); }
+  .sub { color: var(--muted); margin: 0 0 28px; }
+  h2 { font-size: 15px; text-transform: uppercase; letter-spacing: 1.2px; color: var(--muted); margin: 32px 0 10px; }
+  .card { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 18px 20px; }
+  .step { display:flex; gap:14px; align-items:flex-start; padding: 14px 0; border-top: 1px solid var(--line); }
+  .step:first-child { border-top: 0; padding-top: 2px; }
+  .num { flex: 0 0 28px; height: 28px; border-radius: 50%; background: #243026; color: var(--accent); font-weight: 700; display:flex; align-items:center; justify-content:center; font-size:14px; }
+  .step .body { flex:1; min-width:0; }
+  .step .title { font-weight: 600; }
+  .hint { color: var(--muted); font-size: 14px; }
+  .hint b { color: var(--ink); }
+  code { font: 13px/1.4 ui-monospace, SFMono-Regular, Consolas, monospace; background:#212b24; padding: 1px 5px; border-radius: 4px; }
+  button, .filebtn { font: inherit; font-weight: 600; border: 1px solid var(--line); background: #223026; color: var(--ink); padding: 8px 14px; border-radius: 8px; cursor: pointer; margin-top: 8px; display:inline-block; }
+  button:hover, .filebtn:hover { border-color: #43563f; }
+  button:focus-visible, input:focus-visible + .status, a:focus-visible, .filebtn:focus-within { outline: 2px solid var(--accent); outline-offset: 2px; }
+  button.primary { background: var(--accent); color: #10190a; border-color: var(--accent); }
+  button:disabled { opacity: .45; cursor: default; }
+  .filebtn input { position: absolute; width: 1px; height: 1px; opacity: 0; }
+  .status { margin-top: 8px; font-size: 14px; overflow-wrap: anywhere; }
+  .status.ok { color: var(--ok); } .status.bad { color: var(--bad); }
+  .bar { height: 8px; background:#223026; border-radius: 4px; overflow: hidden; margin-top: 14px; }
+  .bar div { height:100%; width:0; background: var(--accent); transition: width .2s; }
+  #phase { margin-top: 8px; font-size: 14px; color: var(--muted); }
+  #log { margin: 12px 0 0; padding: 10px 12px; background:#0a0e0b; border-radius: 8px; font: 13px/1.5 ui-monospace, Consolas, monospace; color:#c4d0c6; max-height: 220px; overflow:auto; white-space: pre-wrap; display:none; }
+  table { border-collapse: collapse; margin-top: 8px; font-size: 14px; }
+  td, th { text-align: left; padding: 3px 18px 3px 0; vertical-align: top; } th { color: var(--muted); font-weight: 600; }
+  ul { margin: 6px 0 0; padding-left: 20px; } li { margin: 3px 0; }
+  .note { font-size: 14px; color: var(--muted); }
+  a { color: var(--accent); }
+</style>
+</head>
+<body>
+<main>
+  <h1>Super Battletoads <span>for Sega Saturn</span></h1>
+  <p class="sub">Patcher for version 1.0.0. It builds the Saturn disc from the ROMs of your own arcade board, right here in your browser: nothing is uploaded anywhere.</p>
+
+  <div class="card">
+    <div class="step">
+      <div class="num">1</div>
+      <div class="body">
+        <div class="title">Your arcade ROMs</div>
+        <div class="hint">The MAME set <code>btoads</code> of <b>Battletoads</b> (Rare / Electronic Arts, 1994): <code>btoads.zip</code> as it is, or its four files, <code>bt.u102</code>, <code>btc0-p0.u120</code>, <code>btc0-p1.u121</code> and <code>btc0-s.u109</code>. They are told apart by their contents, so their names do not matter.<span id="chip" style="display:none">
+          And the program of its sound chip, which MAME keeps apart: <code>bsmt2000.zip</code>. You can choose the two at once.</span></div>
+        <label class="filebtn"><span id="romsBtn">Choose btoads.zip</span><input type="file" id="roms" multiple></label>
+        <div class="status" id="romsStatus" role="status"></div>
+      </div>
+    </div>
+    <div class="step" id="patchStep" style="display:none">
+      <div class="num">!</div>
+      <div class="body">
+        <div class="title">The patch file</div>
+        <div class="hint">The page could not load <code>super-battletoads-saturn-v1.0.0.patch</code> by itself (this happens when the page is opened from a folder on your computer). Please choose it: it is next to this page.</div>
+        <label class="filebtn">Choose the .patch file<input type="file" id="patch" accept=".patch"></label>
+        <div class="status" id="patchStatus" role="status"></div>
+      </div>
+    </div>
+    <div class="step">
+      <div class="num">2</div>
+      <div class="body">
+        <div class="title">Where to save the Saturn disc</div>
+        <div id="outFS" class="hint" style="display:none">Choose a folder: the patcher makes a folder "Super Battletoads (v1.0.0)" in it, with the disc's files (about 300 MB).
+          <br><button id="dirBtn">Choose a folder</button><div class="status" id="dirStatus" role="status"></div></div>
+        <div id="outDL" class="hint" style="display:none">Your browser will download one file, <code>Super Battletoads (v1.0.0).zip</code> (about 300 MB, not compressed): extract it to get the disc's folder.
+          Chrome or Edge can write the folder straight onto your disk instead.</div>
+      </div>
+    </div>
+    <div class="step">
+      <div class="num">3</div>
+      <div class="body">
+        <div class="title">Build the disc</div>
+        <div class="hint">It takes about two minutes, most of it recording the music. Every file is checked when it is done.</div>
+        <button class="primary" id="go" disabled>Build</button>
+        <div class="bar"><div id="barFill"></div></div>
+        <div id="phase" role="status"></div>
+        <div id="log"></div>
+      </div>
+    </div>
+  </div>
+
+  <h2>What you get</h2>
+  <div class="card">
+    <code>Super Battletoads (v1.0.0).cue</code> and ten tracks, <code>Super Battletoads (v1.0.0) (Track 01).bin</code> (the game)
+    to <code>(Track 10).bin</code> (the music), laid out as Redump does: ready to burn as a CD, or to use with an optical drive
+    emulator or an emulator.
+  </div>
+
+  <h2>To play it</h2>
+  <div class="card">
+    <ul>
+      <li>A Sega Saturn of any region. The game keeps the arcade's speed at 60 and at 50 Hz. No RAM cartridge is needed.</li>
+      <li>One to three players (the third with a multitap), with the standard pad or the 3D Control Pad.</li>
+      <li>The settings and the records are saved in the console's own memory.</li>
+    </ul>
+    <table>
+      <tr><th>Button</th><th>Action</th></tr>
+      <tr><td>B</td><td>Attack</td></tr>
+      <tr><td>C</td><td>Jump</td></tr>
+      <tr><td>A</td><td>Throw what the toad is holding</td></tr>
+      <tr><td>L, R</td><td>Run (or tap left or right twice)</td></tr>
+      <tr><td>Start</td><td>Pause; on another pad, join the game</td></tr>
+      <tr><td>A + B + C + Start</td><td>Back to the title</td></tr>
+    </table>
+    <p class="note" style="margin:10px 0 0">What A, B, C, X, Y, Z, L and R do can be changed in OPTIONS, CONTROLS.</p>
+  </div>
+
+  <p class="note" style="margin-top:28px"><a href="https://github.com/wesker-the-ai/super-battletoads-saturn">Project page on GitHub</a>. An unofficial fan project, not affiliated with or endorsed by Rare, Microsoft, Electronic Arts or Sega. The patch contains only the port's own program and data; the game's graphics, sound, music and texts are read from your own ROMs.</p>
+</main>
+
+<script src="sbtpatch.js"></script>
+<script>
+(function () {
+  const VER = 'v1.0.0', PATCH = 'super-battletoads-saturn-' + VER + '.patch', FOLDER = 'Super Battletoads (' + VER + ')', CUE = FOLDER + '.cue';
+  const $ = (id) => document.getElementById(id);
+  let patch = null, want = null, romFiles = null, dir = null, busy = false;
+  const hasFS = typeof window.showDirectoryPicker === 'function';
+  $(hasFS ? 'outFS' : 'outDL').style.display = '';
+  function setStatus(el, text, cls) { el.textContent = text; el.className = 'status' + (cls ? ' ' + cls : ''); }
+  function ready() { $('go').disabled = busy || !patch || !romFiles || (hasFS && !dir); }
+  const inflateRaw = async (u8) => new Uint8Array(await new Response(new Blob([u8]).stream().pipeThrough(new DecompressionStream('deflate-raw'))).arrayBuffer());
+
+  function gotPatch(u8) {
+    want = SBTPatch.parsePatch(u8).man.roms; patch = u8;
+    if (want.some((r) => r.name === 'bsmt2000.bin')) { $('chip').style.display = ''; $('romsBtn').textContent = 'Choose btoads.zip and bsmt2000.zip'; }
+    checkRoms(); ready();
+  }
+  fetch(PATCH).then((r) => { if (!r.ok) throw 0; return r.arrayBuffer(); }).then((b) => gotPatch(new Uint8Array(b)))
+    .catch(() => { $('patchStep').style.display = ''; });
+  $('patch').addEventListener('change', async (e) => {
+    const f = e.target.files[0]; if (!f) return;
+    try { gotPatch(new Uint8Array(await f.arrayBuffer())); setStatus($('patchStatus'), f.name, 'ok'); }
+    catch (err) { patch = null; setStatus($('patchStatus'), err.message, 'bad'); }
+    ready();
+  });
+
+  /* the ROMs are looked at as soon as they are chosen */
+  let chosen = [], turn = 0;
+  async function checkRoms() {
+    const t = ++turn; romFiles = null; ready();
+    if (!chosen.length) { setStatus($('romsStatus'), ''); return; }
+    if (!want) { setStatus($('romsStatus'), chosen.map((f) => f.name).join(', ')); return; }        // (when the patch is in)
+    setStatus($('romsStatus'), 'Looking at ' + chosen.map((f) => f.name).join(', ') + '...');
+    try {
+      const l = []; for (const f of chosen) { if (f.size > 1 << 28) throw new Error(f.name + ' is too large to be the ROMs.'); l.push({ name: f.name, data: new Uint8Array(await f.arrayBuffer()) }); }
+      await SBTPatch.openRoms(l, want, inflateRaw); if (t !== turn) return;
+      romFiles = chosen; setStatus($('romsStatus'), 'All the ROMs are there and are the right ones.', 'ok');
+    } catch (err) { if (t !== turn) return; setStatus($('romsStatus'), err.message, 'bad'); }
+    ready();
+  }
+  $('roms').addEventListener('change', (e) => {
+    /* (one file after another is as good as all at once) */
+    const f = Array.from(e.target.files); chosen = chosen.filter((c) => !f.some((x) => x.name === c.name)).concat(f); checkRoms();
+  });
+  if (hasFS) $('dirBtn').addEventListener('click', async () => {
+    try { dir = await window.showDirectoryPicker({ mode: 'readwrite', id: 'sbtsat' }); setStatus($('dirStatus'), 'Folder: ' + dir.name, 'ok'); }
+    catch (e) { if (e && e.name !== 'AbortError') setStatus($('dirStatus'), e.message, 'bad'); }
+    ready();
+  });
+
+  /* where the files go: a folder inside the chosen one (File System Access), or one ZIP download with that folder in it
+     (stored, no compression: the sizes and CRC-32s are known before the data) */
+  function makeSink() {
+    let cur = null, sub = null;
+    const zip = { blobs: [], cd: [], off: 0, n: 0, parts: null, entry: null };
+    const now = new Date(), dtime = (now.getHours() << 11) | (now.getMinutes() << 5) | (now.getSeconds() >> 1),
+          ddate = ((now.getFullYear() - 1980) << 9) | ((now.getMonth() + 1) << 5) | now.getDate();
+    function hdr(sig, fields) {   // fields: [bytes, value] little-endian
+      const len = fields.reduce((t, f) => t + f[0], 4), b = new Uint8Array(len), v = new DataView(b.buffer); v.setUint32(0, sig, true); let o = 4;
+      for (const [n, x] of fields) { if (n === 2) v.setUint16(o, x, true); else v.setUint32(o, x >>> 0, true); o += n; }
+      return b;
+    }
+    function zipAdd(name, size, crc, attr) {
+      const nb = new TextEncoder().encode(FOLDER + '/' + name);
+      const lh = hdr(0x04034b50, [[2, 20], [2, 0], [2, 0], [2, dtime], [2, ddate], [4, crc], [4, size], [4, size], [2, nb.length], [2, 0]]);
+      zip.cd.push(hdr(0x02014b50, [[2, 20], [2, 20], [2, 0], [2, 0], [2, dtime], [2, ddate], [4, crc], [4, size], [4, size], [2, nb.length], [2, 0], [2, 0], [2, 0], [2, 0], [4, attr], [4, zip.off]]), nb);
+      zip.off += lh.length + nb.length + size; zip.n++;
+      return [lh, nb];
+    }
+    return {
+      open: async (n, size, crc) => {
+        if (dir) {
+          if (!sub) sub = await dir.getDirectoryHandle(FOLDER, { create: true });
+          cur = await (await sub.getFileHandle(n, { create: true })).createWritable(); return;
+        }
+        if (!zip.n) zip.blobs.push(new Blob(zipAdd('', 0, 0, 0x10)));   // the folder itself
+        zip.parts = zipAdd(n, size, parseInt(crc, 16), 0x20); zip.entry = { name: n, size, got: 0 };
+      },
+      write: async (u8) => { if (cur) await cur.write(u8); else { zip.parts.push(u8); zip.entry.got += u8.length; } },
+      close: async () => {
+        if (cur) { await cur.close(); cur = null; return; }
+        if (zip.entry.got !== zip.entry.size) throw new Error(zip.entry.name + ': wrong size');
+        zip.blobs.push(new Blob(zip.parts)); zip.parts = null;   // each file becomes a Blob as it is done (the browser can keep it on disk)
+      },
+      finish: async () => {
+        if (dir) return;
+        let cdl = 0; for (const c of zip.cd) cdl += c.length;
+        const end = hdr(0x06054b50, [[2, 0], [2, 0], [2, zip.n], [2, zip.n], [4, cdl], [4, zip.off], [2, 0]]);
+        const url = URL.createObjectURL(new Blob(zip.blobs.concat(zip.cd, [end]), { type: 'application/zip' })); zip.blobs = [];
+        const a = document.createElement('a'); a.href = url; a.download = FOLDER + '.zip'; document.body.appendChild(a); a.click(); a.remove();
+        setTimeout(() => URL.revokeObjectURL(url), 600000);
+      }
+    };
+  }
+  function log(t) { const l = $('log'); l.style.display = 'block'; l.textContent += t + '\n'; l.scrollTop = l.scrollHeight; }
+  function progress(f, t) { $('barFill').style.width = (100 * f).toFixed(1) + '%'; if (t && $('phase').textContent !== t) $('phase').textContent = t; }
+  function finish(ok, text) {
+    busy = false; ready();
+    $('phase').textContent = ''; const s = document.createElement('span'); s.className = 'status ' + (ok ? 'ok' : 'bad'); s.textContent = text; $('phase').appendChild(s);
+  }
+
+  $('go').addEventListener('click', () => {
+    busy = true; ready(); $('log').textContent = ''; progress(0, 'Starting');
+    const sink = makeSink();
+    const done = async () => {
+      try { await sink.finish(); } catch (e) { finish(false, 'Error: ' + e.message); return; }
+      finish(true, dir ? 'Done: the disc is in the folder "' + FOLDER + '" inside ' + dir.name + '. Use "' + CUE + '".'
+                       : 'Done: your browser is saving "' + FOLDER + '.zip". Extract it, then use "' + CUE + '".');
+    };
+    let w = null;
+    try { w = new Worker('worker.js'); } catch (e) { w = null; }
+    if (w) {
+      let started = false;
+      w.onerror = (e) => { if (!started) { e.preventDefault(); w.terminate(); runHere(); } else finish(false, 'Error: ' + (e.message || 'the worker stopped')); };
+      w.onmessage = async (ev) => {
+        const m = ev.data; started = true;
+        try {
+          if (m.type === 'log') log(m.text);
+          else if (m.type === 'progress') progress(m.f, m.text);
+          else if (m.type === 'open') { await sink.open(m.name, m.size, m.crc); w.postMessage({ type: 'ack' }); }
+          else if (m.type === 'write') { await sink.write(m.data); w.postMessage({ type: 'ack' }); }
+          else if (m.type === 'close') { await sink.close(); w.postMessage({ type: 'ack' }); }
+          else if (m.type === 'done') { w.terminate(); done(); }
+          else if (m.type === 'error') { w.terminate(); finish(false, 'Error: ' + m.text); }
+        } catch (e) { w.terminate(); finish(false, 'Error: could not write ' + (m.type === 'open' ? m.name : 'the file') + ': ' + (e && e.message ? e.message : e) + ' (is there enough free space?)'); }
+      };
+      w.postMessage({ type: 'start', files: romFiles, patch: patch });
+    } else runHere();
+
+    /* without a worker (some browsers, for a page opened from a folder): the same work on the page itself */
+    function runHere() {
+      const go = async () => {
+        const files = []; for (const f of romFiles) files.push({ name: f.name, data: new Uint8Array(await f.arrayBuffer()) });
+        const s = { open: async (n, z, c) => { await sink.open(n, z, c); return { write: (u8) => sink.write(u8), close: () => sink.close() }; } };
+        SBTPatch.run(patch, files, SBTPatch.both(self.sacar, self.sacar2, SBTCompone.compone), inflateRaw, s, log, progress).then(done, (e) => finish(false, 'Error: ' + e.message));
+      };
+      const need = ['sbtdeflate.js', 'sacar.js', 'sacar2.js', 'compone.js'];
+      const load = (k) => {
+        if (k === need.length) { go(); return; }
+        const sc = document.createElement('script'); sc.src = need[k]; sc.onload = () => load(k + 1);
+        sc.onerror = () => finish(false, 'Error: ' + need[k] + ' is missing next to this page.'); document.head.appendChild(sc);
+      };
+      if (window.SBTDeflate && window.sacar) go(); else load(0);
+    }
+  });
+})();
+</script>
+</body>
+</html>
