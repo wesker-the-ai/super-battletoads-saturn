@@ -114,8 +114,9 @@ measured on the arcade game.
 The patch file holds that program and, for each file of the disc, its layout: how many pictures and of what size, in
 what order, for how long. Where there is something of the game (pictures, colours, sounds, texts, and some tables of
 the arcade's program) the patch is blank. The patcher reads those pieces from your ROMs, checks each one, packs them
-and writes the disc: `docs/sacar.js` and `docs/sacar2.js` read the pieces, `docs/compone.js` puts
-together the pictures that are made of others, `docs/sbtpatch.js` builds the files and the disc, and `docs/sbtdeflate.js` packs them the same way in every browser, so that the result can be checked.
+and writes the disc: `docs/sacar.js` and `docs/sacar2.js` read the pieces, `docs/compone.js` puts together the
+pictures that are made of others, `docs/sbtpatch.js` builds the files and the disc, and `docs/sbtdeflate.js` packs
+them the same way in every browser, so that the result can be checked.
 
 The effects and the music are not in the ROMs as recordings: the patcher runs the arcade's own sound program on a
 model of its sound board (a Z80 and a BSMT2000 chip) and records what it plays. Each tune is then laid on its track
