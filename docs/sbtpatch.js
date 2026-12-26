@@ -282,6 +282,7 @@ async function run(patchU8, files, sacar, inflateRaw, sink, log, progress) {
     const from = 0.6 + 0.4 * at / all, to = 0.6 + 0.4 * (at += man.out.tracks[t].size) / all;
     let d = got.pistas && got.pistas[+t]; if (typeof d === 'function') d = await d(part(from, from + 0.9 * (to - from), 'Recording the music: track ' + (+t) + ' of ' + (nt.length + 1)));    // (a track may be made when its turn comes)
     if (!d) throw new Error('Track ' + t + ' is missing. Please report this.');
+    if (man.out.tracks[t].lay) d = layTrack(d, man.out.tracks[t].lay);
     step(from + 0.9 * (to - from), 'Writing the disc');
     await put(name(t), d, man.out.tracks[t], 'Track ' + t, x => x);        // (its silence is in it already)
     cue += 'FILE "' + name(t) + '" BINARY\r\n  TRACK ' + t + ' AUDIO\r\n    INDEX 00 00:00:00\r\n    INDEX 01 00:02:00\r\n';
@@ -291,15 +292,31 @@ async function run(patchU8, files, sacar, inflateRaw, sink, log, progress) {
   return { title };
 }
 
+/* A track longer than its recording: `lead` frames more of silence after its two seconds, and then stretches of the recording,
+   [from, to) in frames, one after another, each mixed with the end of the one before over `mix` frames. They meet where the
+   tune is back at the same place, so it goes on as the arcade's does, without a break; the last `fade` frames die away. */
+function layTrack(rec, lay) {
+  const src = new Int16Array(rec.buffer, rec.byteOffset, rec.length >> 1), P = 176400, { lead, mix, fade, cuts } = lay;
+  const frames = cuts.reduce((s, c) => s + c[1] - c[0], lead), out = new Uint8Array(P * 2 + frames * 4), o = new Int16Array(out.buffer);
+  let w = P + lead * 2, last = -1;
+  for (const [a, b] of cuts) {
+    o.set(src.subarray(P + a * 2, P + b * 2), w);
+    if (last >= 0) for (let i = 0; i < mix * 2; i++) { const k = i >> 1; o[w + i] = Math.floor((src[P + last * 2 + i] * (mix - k) + o[w + i] * k) / mix); }
+    w += (b - a) * 2; last = b;
+  }
+  for (let i = 0; i < fade * 2; i++) { const p = o.length - fade * 2 + i; o[p] = Math.floor(o[p] * (fade - 1 - (i >> 1)) / fade); }
+  return out;
+}
+
 /* two extractors as one: the second's pieces are the ones the first does not have; and then (compone.js) the pictures made
    of others */
 const both = (a, b, compone) => !b && !compone ? a : async (roms, avisa) => {
   const r = await a(roms, avisa); if (!(r.piezas instanceof Map)) r.piezas = new Map(Object.entries(r.piezas));
   if (b) { const q = await b(roms, avisa); for (const [k, v] of q.piezas) if (!r.piezas.has(k)) { r.piezas.set(k, v); if (q.medidas && q.medidas[k]) (r.medidas = r.medidas || {})[k] = q.medidas[k]; } }
-  if (compone) r.montadas = compone(r.piezas);
+  if (compone) { r.montadas = compone(r.piezas); r.medidas = Object.assign(r.medidas || {}, r.montadas.medidas); }
   return r;
 };
 
-const api = { crc32, hex8, unzip, mode1Sector, lzss, openRoms, mainRom, fill, pack, buildFiles, layOut, parsePatch, run, both, MAGIC, SEC };
+const api = { crc32, hex8, unzip, mode1Sector, lzss, openRoms, mainRom, fill, pack, buildFiles, layOut, parsePatch, run, both, layTrack, MAGIC, SEC };
 if (typeof module !== 'undefined' && module.exports) module.exports = api; else root.SBTPatch = api;
 })(typeof self !== 'undefined' ? self : this);

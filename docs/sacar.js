@@ -4843,7 +4843,7 @@ const bsmtEffectCycles = {
  "240": 9300000,
  "178": 12720000
 };
-const bsmtTrackRecipes = [[2,7,1,45915744,2,5485,0],[3,-1,7,21645456,2,5676,0],[4,-1,15,1288896,1,5885,0],[5,-1,2,16221744,1,4002,0],[6,6,1,59693760,1,5482,0],[7,0,1,42533568,1,5124,8820],[8,2,1,42336000,1,4533,8820],[9,4,1,60258240,1,4506,8820],[10,-1,11,17214288,1,4606,0]];
+const bsmtTrackRecipes = [[2,7,1,45915744,2,5485,0],[3,-1,7,21645456,1,5676,0],[4,-1,15,1288896,1,5885,0],[5,-1,2,16221744,1,4002,0],[6,6,1,59693760,1,5482,0],[7,0,1,42533568,1,5124,8820],[8,2,1,42336000,1,4533,8820],[9,4,1,60258240,1,4506,8820],[10,-1,11,17214288,1,4606,0]];
 
 
 function bsmtLoadContext(board, main, index) {
@@ -14591,8 +14591,7 @@ function extractPigRatFrames(frame,pieces) {
    const v=src.pix[((flip&2)?src.h-1-y:y)*src.w+((flip&1)?src.w-1-x:x)];
    if(v&&x+dx>=0&&x+dx<w&&y+dy>=0&&y+dy<h)body[(y+dy)*w+x+dx]=v+bank;
   }
-  const sh=Math.ceil(h/division),top=h-4-sh;
-  for(let y=0;y<sh;y++){const yy=top+y;if(yy<0||yy>=h)continue;const sy=Math.min(h-1,y*division);for(let x=0;x<w;x++)if(body[sy*w+x])out[yy*w+x]=bank+1;}
+  // (no shadow painted in them: the game draws it by itself)
   for(let i=0;i<body.length;i++)if(body[i])out[i]=body[i];
   if(bits===8)pieces.set(key,out);else {const packed=new Uint8Array(out.length/2);for(let i=0;i<packed.length;i++)packed[i]=(out[i*2]<<4)|out[i*2+1];pieces.set(key,packed);}
  }
