@@ -1,7 +1,7 @@
 # Super Battletoads for Sega Saturn
 
 An unofficial port of the arcade game **Battletoads** (Rare / Electronic Arts, 1994) to the Sega Saturn.
-Version 1.0.1.
+Version 1.0.2.
 
 Nothing of the game is distributed here. The repository holds a **web patcher**: it builds the Saturn disc
 from your own arcade ROMs, in your browser, and nothing is uploaded anywhere.
@@ -34,13 +34,13 @@ speed at 60 and at 50 Hz.
 3. Press **Build**. It takes about two minutes, most of it recording the music, and every file is checked against its
    expected CRC-32 when it is done.
 
-The result is laid out as Redump does: `Super Battletoads (v1.0.1).cue`, with
-`Super Battletoads (v1.0.1) (Track 01).bin` (MODE1/2352) and nine audio tracks, about 600 MB. Burn it as a CD, or
+The result is laid out as Redump does: `Super Battletoads (v1.0.2).cue`, with
+`Super Battletoads (v1.0.2) (Track 01).bin` (MODE1/2352) and nine audio tracks, about 600 MB. Burn it as a CD, or
 use it with an optical drive emulator or an emulator. Chrome and Edge write the folder where you choose; other
 browsers download it as one ZIP (not compressed).
 
 The patcher also runs from a copy of the `docs` folder on your computer: open `index.html` and, if it asks for
-it, choose `super-battletoads-saturn-v1.0.1.patch`, which is next to it.
+it, choose `super-battletoads-saturn-v1.0.2.patch`, which is next to it.
 
 ## Controls
 
@@ -85,6 +85,33 @@ what was happening, in [Issues](../../issues).
 
 ## Changes
 
+- **1.0.2**
+  - The screen where you enter your initials at the end of the game: its instructions were loose letters.
+  - Sounds that are made of several at once are whole again: a crate blowing up, General Slaughter when he
+    is thrown at the screen, and SNAPPA and UGLY MUG bursting in the pit.
+  - General Vermin and Rabid Roodolph have a cry for a blow and another one for the last blow, as in the arcade. They
+    came at random.
+  - In the calls before each level, the picture and its static start together. For an instant, some showed the character
+    without static, and others the static without the character.
+  - The club and the laser gun fall from the toad's hands as soon as the level is won. Thrown at the enemies, they wear
+    out too. The club that the toad drops in fright, such as when General Slaughter arrives, stays on the ground instead
+    of vanishing.
+  - BLOOD OFF works in every level and with every boss.
+  - The lives, the credits, CONTINUE and the choice of toad are in each toad's own colour, the same in all the levels.
+  - A toad behind a club that is on the ground no longer jumps in front of it when it stomps on a rat.
+  - The drill, the claw and the anvil land right on the head of every rat on the ground, and the rat stays under them
+    until the toad is done, as in the arcade. Under the claw and the anvil it turned to bones at once, and with the
+    laser rats the blow fell beside the head and the bones farther still.
+  - The first player keeps his toad from one level to the next, also after changing it in a continue, and stays out
+    if he is out of the game. Players who join in later levels see their real credits instead of 0, and one who lets
+    CONTINUE run out and joins again later comes back with the credits he had left.
+  - Korpse Kount: the 50 of the Termination Bonus are added to the total of the toad that wins it, each kill goes to the
+    toad that makes it (it could go to another one who had hit the same enemy before), a draw has no winner, and the
+    table lights up and moves at the arcade's pace.
+  - After a continue, the toad gets up where it fell, as in the arcade; it used to come down from above. The same when
+    General Slaughter throws it at the screen, and for a second or third player who joins the game.
+  - In Karnath's lair, the rats could not reach a second or third player who had just joined.
+  - On the ship's ladders, the toad carries the club and the laser gun on its back.
 - **1.0.1**
   - On a real Saturn, the game no longer slows down when the screen scrolls at its fastest, as it does when the last
     enemy falls and you can go on.
