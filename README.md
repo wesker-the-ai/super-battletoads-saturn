@@ -1,7 +1,7 @@
 # Super Battletoads for Sega Saturn
 
 An unofficial port of the arcade game **Battletoads** (Rare / Electronic Arts, 1994) to the Sega Saturn.
-Version 1.0.2.
+Version 1.0.3.
 
 Nothing of the game is distributed here. The repository holds a **web patcher**: it builds the Saturn disc
 from your own arcade ROMs, in your browser, and nothing is uploaded anywhere.
@@ -34,13 +34,13 @@ speed at 60 and at 50 Hz.
 3. Press **Build**. It takes about two minutes, most of it recording the music, and every file is checked against its
    expected CRC-32 when it is done.
 
-The result is laid out as Redump does: `Super Battletoads (v1.0.2).cue`, with
-`Super Battletoads (v1.0.2) (Track 01).bin` (MODE1/2352) and nine audio tracks, about 600 MB. Burn it as a CD, or
+The result is laid out as Redump does: `Super Battletoads (v1.0.3).cue`, with
+`Super Battletoads (v1.0.3) (Track 01).bin` (MODE1/2352) and nine audio tracks, about 600 MB. Burn it as a CD, or
 use it with an optical drive emulator or an emulator. Chrome and Edge write the folder where you choose; other
 browsers download it as one ZIP (not compressed).
 
 The patcher also runs from a copy of the `docs` folder on your computer: open `index.html` and, if it asks for
-it, choose `super-battletoads-saturn-v1.0.2.patch`, which is next to it.
+it, choose `super-battletoads-saturn-v1.0.3.patch`, which is next to it.
 
 ## Controls
 
@@ -85,6 +85,25 @@ what was happening, in [Issues](../../issues).
 
 ## Changes
 
+- **1.0.3**
+  - Some enemies come only with two or three players, or while no life has been lost. They were missing from levels
+    1, 2, 3 and 5, so a good player, or a full team, now has more of them to fight.
+  - With three players, the enemies' blows take more energy, as in the arcade.
+  - UGLY MUG's eyes, in the pit, move as in the arcade: they float for a while, go back into his head, turn red, and
+    dart out. His head can only be hurt, and only spits discs, once both of its eyes are gone.
+  - In the pit, Pimple's special attack went through SNAPPA without hurting it, and Zitz's and Rash's could miss it too.
+    The three of them kill it now. The ball of each toad follows the arcade's path, hits one enemy at a time, and
+    takes a part of UGLY MUG's energy instead of finishing it at once.
+  - The flies come in the arcade's groups, by the number of players and the difficulty, and loop as they do there.
+    Levels 2 and 3 were one fly short each time.
+  - The two EYE BALLs of the pit that give a special attack come in from the sides, and stay for as long, as in the
+    arcade.
+  - Enemies and toads tremble for an instant when they take a light blow.
+  - General Slaughter, booted, always flies towards the middle of the screen, as in the arcade, and so do the toads
+    that he throws. Near an edge, they went off the screen.
+  - The loose black dots in the background of level 2 and the green bit that followed Rash's jumping kick are gone.
+  - Pimple, hit while he held an enemy up, was drawn as Zitz for an instant. Rash was cut in half as he landed from his
+    flip kick, and he can walk as soon as he lands, as in the arcade.
 - **1.0.2**
   - The screen where you enter your initials at the end of the game: its instructions were loose letters.
   - Sounds that are made of several at once are whole again: a crate blowing up, General Slaughter when he

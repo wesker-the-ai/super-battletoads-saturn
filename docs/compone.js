@@ -6,7 +6,7 @@
 (function (root) {
 'use strict';
 /* the pieces used: width, height, bits a dot */
-const SIZE = {'FX.SPR:17':[32,15,4], 'HUD.SPR:3':[24,17,4], 'HUD.SPR:4':[24,17,4], 'HUD.SPR:5':[24,17,4], 'INTRB.IMG:19':[56,28,8], 'INTRB.IMG:20':[56,28,8], 'INTRB.SEQ:4':[512,256,8], 'INTRB.SEQ:6':[512,256,8], 'INTRC.SEQ:5':[512,256,8], 'INTRD.SEQ:4':[512,256,8], 'INTRO.SEQ:4':[512,256,8], 'L2OBJ.SPR:110':[72,58,8], 'L2OBJ.SPR:20':[72,110,8], 'L2OBJ.SPR:38':[32,46,4], 'L2OBJ.SPR:57':[64,58,8], 'L2OBJ.SPR:58':[72,59,8], 'L2OBJ.SPR:59':[64,57,8], 'L2OBJ.SPR:60':[64,57,8], 'L2OBJ.SPR:63':[48,63,8], 'L2OBJ.SPR:67':[56,47,8], 'L2OBJ.SPR:68':[24,7,8], 'L2OBJ.SPR:8':[40,64,8], 'L2OBJ.SPR:96':[24,14,8], 'L2OBJ.SPR:97':[24,16,8], 'L2OBJ.SPR:98':[24,18,8], 'L2OBJ4.SPR:37':[32,27,4], 'L2OBJ4.SPR:40':[56,57,4], 'L4OBJ.SPR:101':[64,125,8], 'L4OBJ.SPR:15':[56,67,4], 'L4OBJ.SPR:2':[88,102,8], 'L4OBJ.SPR:4':[88,102,8], 'L4OBJ.SPR:53':[72,120,4], 'L4OBJ.SPR:56':[24,22,8], 'L4OBJ.SPR:57':[32,33,8], 'L4OBJ.SPR:65':[80,62,8], 'L4OBJ.SPR:73':[64,67,8], 'L4OBJ.SPR:77':[104,132,8], 'L4OBJ.SPR:85':[56,31,4], 'L4OBJ.SPR:86':[64,31,4], 'N6BOSS.SPZ:20':[24,67,4], 'N6END.SPZ:13':[112,116,8], 'N6ENE.SPZ:0':[56,114,4], 'N6ENE.SPZ:1':[56,60,4], 'N6ENE.SPZ:15':[40,44,4], 'N6ENE.SPZ:20':[64,50,4], 'N6ENE.SPZ:24':[32,35,4], 'N6ENE.SPZ:48':[40,58,4], 'N6ENE.SPZ:51':[32,35,4], 'N6ENE.SPZ:57':[16,19,4], 'N6ENE.SPZ:6':[64,58,4], 'PIG.SPR:7':[64,80,4], 'POZO.SPR:167':[40,54,4], 'POZO.SPR:194':[72,86,4], 'POZO.SPR:199':[32,30,4], 'POZO.SPR:272':[16,20,4], 'RAT.SPR:3':[48,62,4], 'RAT2.SPR:16':[56,66,4], 'TITLE.PG:0':[512,256,8]};
+const SIZE = {'L2MAP.B12:0':[4032,1944,8], 'PIMPLE.SPR:24':[48,67,4], 'PIMPLE.SPR:57':[48,87,4], 'POZO.SPR:39':[48,38,4], 'RASH.SPR:51':[72,58,8], 'FX.SPR:17':[32,15,4], 'HUD.SPR:3':[24,17,4], 'HUD.SPR:4':[24,17,4], 'HUD.SPR:5':[24,17,4], 'INTRB.IMG:19':[56,28,8], 'INTRB.IMG:20':[56,28,8], 'INTRB.SEQ:4':[512,256,8], 'INTRB.SEQ:6':[512,256,8], 'INTRC.SEQ:5':[512,256,8], 'INTRD.SEQ:4':[512,256,8], 'INTRO.SEQ:4':[512,256,8], 'L2OBJ.SPR:110':[72,58,8], 'L2OBJ.SPR:20':[72,110,8], 'L2OBJ.SPR:38':[32,46,4], 'L2OBJ.SPR:57':[64,58,8], 'L2OBJ.SPR:58':[72,59,8], 'L2OBJ.SPR:59':[64,57,8], 'L2OBJ.SPR:60':[64,57,8], 'L2OBJ.SPR:63':[48,63,8], 'L2OBJ.SPR:67':[56,47,8], 'L2OBJ.SPR:68':[24,7,8], 'L2OBJ.SPR:8':[40,64,8], 'L2OBJ.SPR:96':[24,14,8], 'L2OBJ.SPR:97':[24,16,8], 'L2OBJ.SPR:98':[24,18,8], 'L2OBJ4.SPR:37':[32,27,4], 'L2OBJ4.SPR:40':[56,57,4], 'L4OBJ.SPR:101':[64,125,8], 'L4OBJ.SPR:15':[56,67,4], 'L4OBJ.SPR:2':[88,102,8], 'L4OBJ.SPR:4':[88,102,8], 'L4OBJ.SPR:53':[72,120,4], 'L4OBJ.SPR:56':[24,22,8], 'L4OBJ.SPR:57':[32,33,8], 'L4OBJ.SPR:65':[80,62,8], 'L4OBJ.SPR:73':[64,67,8], 'L4OBJ.SPR:77':[104,132,8], 'L4OBJ.SPR:85':[56,31,4], 'L4OBJ.SPR:86':[64,31,4], 'N6BOSS.SPZ:20':[24,67,4], 'N6END.SPZ:13':[112,116,8], 'N6ENE.SPZ:0':[56,114,4], 'N6ENE.SPZ:1':[56,60,4], 'N6ENE.SPZ:15':[40,44,4], 'N6ENE.SPZ:20':[64,50,4], 'N6ENE.SPZ:24':[32,35,4], 'N6ENE.SPZ:48':[40,58,4], 'N6ENE.SPZ:51':[32,35,4], 'N6ENE.SPZ:57':[16,19,4], 'N6ENE.SPZ:6':[64,58,4], 'PIG.SPR:7':[64,80,4], 'POZO.SPR:167':[40,54,4], 'POZO.SPR:194':[72,86,4], 'POZO.SPR:199':[32,30,4], 'POZO.SPR:272':[16,20,4], 'RAT.SPR:3':[48,62,4], 'RAT2.SPR:16':[56,66,4], 'TITLE.PG:0':[512,256,8]};
 /* piece, width, height, bits, [parts in the order they go on]:
      [piece, x, y, how, colours, [x0, y0, x1, y1]]   how: 1, its other side; 2, upside down; 4, every column twice
                                                      colours: 0, as they are; a number, that much more; [a, b...], one by one;
@@ -83,7 +83,11 @@ const MADE = [
   ['KK6.DAT:41',58,35,8,[['N6ENE.SPZ:51',0,0,4,128]]],
   ['KK6.DAT:42',58,35,8,[['N6ENE.SPZ:24',0,0,4,128]]],
   ['KK6.DAT:43',80,44,8,[['N6ENE.SPZ:15',0,0,4,128]]],
-  ['KK6.DAT:44',118,50,8,[['N6ENE.SPZ:20',-2,0,4,128]]]
+  ['KK6.DAT:44',118,50,8,[['N6ENE.SPZ:20',-2,0,4,128]]],
+  ['L2MAP.B12:0',4032,1944,8,[['L2MAP.B12:0',0,0,0,0],['#',2592,144,30,4,54],['#',3440,576,30,4,54],['#',3696,576,30,4,54],['#',3872,576,8,4,54],['#',3584,1616,8,4,54],['#',3645,1888,3,1,73],['#',3647,1889,1,1,73]]],
+  ['PIMPLE.SPR:96',48,87,4,[['PIMPLE.SPR:57',0,0,0,0],['#',17,21,17,14,0],['PIMPLE.SPR:24',0,20,0,0,[16,18,36,35]]]],
+  ['RASH.SPR:112',48,38,4,[['POZO.SPR:39',0,0,0,0]]],
+  ['RASH.SPR:51',72,58,8,[['RASH.SPR:51',0,0,0,0],['#',59,45,1,4,0]]]
 ];
 /* the port's own words of the title: width, height, [colour, how many, ...] (0: nothing) */
 const OURS = {
@@ -92,7 +96,7 @@ const OURS = {
 };
 /* the ones that are not of the size the port first had them in: width, height, where the old one's top left corner falls in the
    new one, bits a dot (for whoever makes the patch) */
-const MOVED = {'FX.SPR:12':[24,14,13,0,4], 'FX.SPR:13':[24,16,9,0,4], 'FX.SPR:14':[24,18,2,0,4], 'L2OBJ.SPR:101':[32,15,10,0,8], 'HAMFLY.SPR:13':[24,16,-4,-24,4], 'HAMFLY.SPR:14':[32,17,-2,-27,4], 'HAMFLY.SPR:15':[40,16,1,-37,4], 'HAMFLY.SPR:16':[40,17,0,-42,4], 'HAMFLY.SPR:17':[40,19,1,-41,4]};
+const MOVED = {'PIMPLE.SPR:96':[48,87,5,29,4], 'RASH.SPR:112':[48,38,0,0,4], 'FX.SPR:12':[24,14,13,0,4], 'FX.SPR:13':[24,16,9,0,4], 'FX.SPR:14':[24,18,2,0,4], 'L2OBJ.SPR:101':[32,15,10,0,8], 'HAMFLY.SPR:13':[24,16,-4,-24,4], 'HAMFLY.SPR:14':[32,17,-2,-27,4], 'HAMFLY.SPR:15':[40,16,1,-37,4], 'HAMFLY.SPR:16':[40,17,0,-42,4], 'HAMFLY.SPR:17':[40,19,1,-41,4]};
 const FONT = 'N6FONT1.FNT:';
 function compone(piezas) {
   const seen = new Map(), dots = key => {
