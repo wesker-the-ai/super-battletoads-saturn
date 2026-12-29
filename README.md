@@ -1,7 +1,7 @@
 # Super Battletoads for Sega Saturn
 
 An unofficial port of the arcade game **Battletoads** (Rare / Electronic Arts, 1994) to the Sega Saturn.
-Version 1.0.3.
+Version 1.0.4.
 
 Nothing of the game is distributed here. The repository holds a **web patcher**: it builds the Saturn disc
 from your own arcade ROMs, in your browser, and nothing is uploaded anywhere.
@@ -34,13 +34,13 @@ speed at 60 and at 50 Hz.
 3. Press **Build**. It takes about two minutes, most of it recording the music, and every file is checked against its
    expected CRC-32 when it is done.
 
-The result is laid out as Redump does: `Super Battletoads (v1.0.3).cue`, with
-`Super Battletoads (v1.0.3) (Track 01).bin` (MODE1/2352) and nine audio tracks, about 600 MB. Burn it as a CD, or
+The result is laid out as Redump does: `Super Battletoads (v1.0.4).cue`, with
+`Super Battletoads (v1.0.4) (Track 01).bin` (MODE1/2352) and nine audio tracks, about 600 MB. Burn it as a CD, or
 use it with an optical drive emulator or an emulator. Chrome and Edge write the folder where you choose; other
 browsers download it as one ZIP (not compressed).
 
 The patcher also runs from a copy of the `docs` folder on your computer: open `index.html` and, if it asks for
-it, choose `super-battletoads-saturn-v1.0.3.patch`, which is next to it.
+it, choose `super-battletoads-saturn-v1.0.4.patch`, which is next to it.
 
 ## Controls
 
@@ -85,6 +85,16 @@ what was happening, in [Issues](../../issues).
 
 ## Changes
 
+- **1.0.4**
+  - The club was cut, and away from the toads' hands, as they swung it. It is whole now, in their hands, and comes down
+    with its trail, as in the arcade. Picked up, it is in the toad's hand at once.
+  - The laser rifle, the crates and the enemies are in the toads' hands in every move of the three of them. The enemies
+    held overhead faced the wrong way, and the crates are carried on their side, as in the arcade.
+  - More than a hundred pictures that had a piece missing are whole: hands, feet and faces of the toads in many moves,
+    tails of the rats, General Slaughter's horns and Rabid Roodolph's antlers, the explosion of the crates.
+  - Rash jumped ahead for an instant when he skidded on the ice, and some rats of level 2 lay a little above the snow.
+  - Started without the Saturn's BIOS in some emulators (reported with YabaSanshiro), the first screens could stay
+    black, with only their sound, until the first demonstration. The game now gets the sprite chip ready before them.
 - **1.0.3**
   - Some enemies come only with two or three players, or while no life has been lost. They were missing from levels
     1, 2, 3 and 5, so a good player, or a full team, now has more of them to fight.
