@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="icon" href="data:,">
-<title>Super Battletoads for Sega Saturn: patcher (v1.0.4)</title>
+<title>Super Battletoads for Sega Saturn: patcher (v1.0.3)</title>
 <style>
   :root { --bg:#0f1411; --panel:#171e19; --line:#2a352d; --ink:#e9efe9; --muted:#9bab9f; --accent:#8fd14f; --ok:#5fd38a; --bad:#ff7b6b; }
   * { box-sizing: border-box; }
@@ -45,7 +45,7 @@
 <body>
 <main>
   <h1>Super Battletoads <span>for Sega Saturn</span></h1>
-  <p class="sub">Patcher for version 1.0.4. It builds the Saturn disc from the ROMs of your own arcade board, right here in your browser: nothing is uploaded anywhere.</p>
+  <p class="sub">Patcher for version 1.0.3. It builds the Saturn disc from the ROMs of your own arcade board, right here in your browser: nothing is uploaded anywhere.</p>
 
   <div class="card">
     <div class="step">
@@ -62,7 +62,7 @@
       <div class="num">!</div>
       <div class="body">
         <div class="title">The patch file</div>
-        <div class="hint">The page could not load <code>super-battletoads-saturn-v1.0.4.patch</code> by itself (this happens when the page is opened from a folder on your computer). Please choose it: it is next to this page.</div>
+        <div class="hint">The page could not load <code>super-battletoads-saturn-v1.0.3.patch</code> by itself (this happens when the page is opened from a folder on your computer). Please choose it: it is next to this page.</div>
         <label class="filebtn">Choose the .patch file<input type="file" id="patch" accept=".patch"></label>
         <div class="status" id="patchStatus" role="status"></div>
       </div>
@@ -71,9 +71,9 @@
       <div class="num">2</div>
       <div class="body">
         <div class="title">Where to save the Saturn disc</div>
-        <div id="outFS" class="hint" style="display:none">Choose a folder: the patcher makes a folder "Super Battletoads (v1.0.4)" in it, with the disc's files (about 600 MB).
+        <div id="outFS" class="hint" style="display:none">Choose a folder: the patcher makes a folder "Super Battletoads (v1.0.3)" in it, with the disc's files (about 600 MB).
           <br><button id="dirBtn">Choose a folder</button><div class="status" id="dirStatus" role="status"></div></div>
-        <div id="outDL" class="hint" style="display:none">Your browser will download one file, <code>Super Battletoads (v1.0.4).zip</code> (about 600 MB, not compressed): extract it to get the disc's folder.
+        <div id="outDL" class="hint" style="display:none">Your browser will download one file, <code>Super Battletoads (v1.0.3).zip</code> (about 600 MB, not compressed): extract it to get the disc's folder.
           Chrome or Edge can write the folder straight onto your disk instead.</div>
       </div>
     </div>
@@ -92,7 +92,7 @@
 
   <h2>What you get</h2>
   <div class="card">
-    <code>Super Battletoads (v1.0.4).cue</code> and ten tracks, <code>Super Battletoads (v1.0.4) (Track 01).bin</code> (the game)
+    <code>Super Battletoads (v1.0.3).cue</code> and ten tracks, <code>Super Battletoads (v1.0.3) (Track 01).bin</code> (the game)
     to <code>(Track 10).bin</code> (the music), laid out as Redump does: ready to burn as a CD, or to use with an optical drive
     emulator or an emulator.
   </div>
@@ -122,7 +122,7 @@
 <script src="sbtpatch.js"></script>
 <script>
 (function () {
-  const VER = 'v1.0.4', PATCH = 'super-battletoads-saturn-' + VER + '.patch', FOLDER = 'Super Battletoads (' + VER + ')', CUE = FOLDER + '.cue';
+  const VER = 'v1.0.3', PATCH = 'super-battletoads-saturn-' + VER + '.patch', FOLDER = 'Super Battletoads (' + VER + ')', CUE = FOLDER + '.cue';
   const $ = (id) => document.getElementById(id);
   let patch = null, want = null, romFiles = null, dir = null, busy = false;
   const hasFS = typeof window.showDirectoryPicker === 'function';

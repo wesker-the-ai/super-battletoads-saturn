@@ -1,7 +1,7 @@
 # Super Battletoads for Sega Saturn
 
 An unofficial port of the arcade game **Battletoads** (Rare / Electronic Arts, 1994) to the Sega Saturn.
-Version 1.0.4.
+Version 1.0.3.
 
 Nothing of the game is distributed here. The repository holds a **web patcher**: it builds the Saturn disc
 from your own arcade ROMs, in your browser, and nothing is uploaded anywhere.
@@ -34,13 +34,13 @@ speed at 60 and at 50 Hz.
 3. Press **Build**. It takes about two minutes, most of it recording the music, and every file is checked against its
    expected CRC-32 when it is done.
 
-The result is laid out as Redump does: `Super Battletoads (v1.0.4).cue`, with
-`Super Battletoads (v1.0.4) (Track 01).bin` (MODE1/2352) and nine audio tracks, about 600 MB. Burn it as a CD, or
+The result is laid out as Redump does: `Super Battletoads (v1.0.3).cue`, with
+`Super Battletoads (v1.0.3) (Track 01).bin` (MODE1/2352) and nine audio tracks, about 600 MB. Burn it as a CD, or
 use it with an optical drive emulator or an emulator. Chrome and Edge write the folder where you choose; other
 browsers download it as one ZIP (not compressed).
 
 The patcher also runs from a copy of the `docs` folder on your computer: open `index.html` and, if it asks for
-it, choose `super-battletoads-saturn-v1.0.4.patch`, which is next to it.
+it, choose `super-battletoads-saturn-v1.0.3.patch`, which is next to it.
 
 ## Controls
 
@@ -85,10 +85,6 @@ what was happening, in [Issues](../../issues).
 
 ## Changes
 
-- **1.0.4**
-  - Started without the Saturn's BIOS in some emulators (reported with YabaSanshiro), the first screens could stay
-    black, with only their sound, until the first demonstration. The game now gets the sprite chip ready before them.
-    On a console, nothing changes.
 - **1.0.3**
   - Some enemies come only with two or three players, or while no life has been lost. They were missing from levels
     1, 2, 3 and 5, so a good player, or a full team, now has more of them to fight.
